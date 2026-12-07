@@ -30,8 +30,7 @@ deslocada (confere limites) e remoção de duplicados — **rodam dentro do Free
 
 ## 0.37.0 — 07/12/2026 — Planta como fundo para desenhar o elétrico
 
-Pedido do usuário: *“pegar uma planta de uma folha do TechDraw e inserir o projeto elétrico
-unifilar por cima, como no print”*. Três caminhos de fundo:
+Três caminhos para usar uma planta como fundo da folha:
 
 1. **Planta (imagem)…** — PNG/JPG embutido em base64 no `.qet` (`<uhry_background><imagem>`),
    desenhado antes dos símbolos; tamanho ajustado à folha.
@@ -159,7 +158,7 @@ fonte do texto · fundo DXF.
 - **★ Minha coleção** no seletor de categorias: filtra os símbolos criados pela bancada
   (`~/.local/share/qelectrotech/elements`), ao lado de *Recentes*.
 - Testes: 140 unitários (134 aprovados, 6 ignorados); gráfico confere a fórmula
-  (`W9-01`) e a categoria do usuário — APROVADO.
+  (`W9-01`) e a categoria da coleção própria.
 
 ## 0.27.0 — 06/12/2026 — Impressão direta (prancha do TechDraw)
 
@@ -174,7 +173,7 @@ fonte do texto · fundo DXF.
 
 ## 0.26.1 — 06/12/2026 — Correção: UUID de terminal por instância
 
-- **Defeito real encontrado** ao testar símbolos próprios: as instâncias de um mesmo símbolo
+- Defeito encontrado ao testar símbolos próprios: as instâncias de um mesmo símbolo
   repetiam os UUIDs de terminal da definição. O QET renova ao abrir, a bancada não — e a
   auditoria acusava `duplicate_terminal_id` (e a ligação por UUID ficava ambígua).
   Agora cada terminal de cada instância recebe UUID próprio.
