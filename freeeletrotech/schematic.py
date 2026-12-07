@@ -106,9 +106,25 @@ class ProjectPreviewer:
             warnings["simbolo_nao_resolvido"] += 1
         return symbol
 
+    _SIMBOLOS_DE_CARIMBO = ('pagegarde', 'titleblock', 'carimbo', 'cadre', 'garde')
+
+    def _folha_tem_carimbo(self, sheet) -> bool:
+        """A folha já traz uma prancha/carimbo próprio (comum nos arquivos do QET)?"""
+        for componente in sheet.components:
+            nome = (componente.symbol_path or '').rsplit('/', 1)[-1].lower()
+            if any(marca in nome for marca in self._SIMBOLOS_DE_CARIMBO):
+                return True
+        return False
+
     def _desenhar_carimbo(self, svg, diagram, sheet, index, width, height, margem):
-        """Carimbo simples no canto inferior direito com os dados da folha."""
-        largura, altura = 200.0, 40.0
+        """Carimbo compacto no canto inferior direito (120 x 26 mm).
+
+        Não é desenhado quando a folha já possui um carimbo como símbolo — é o
+        caso dos projetos do QElectroTech, que trazem a prancha desenhada.
+        """
+        if self._folha_tem_carimbo(sheet):
+            return
+        largura, altura = 120.0, 26.0
         x = max(0.0, width - largura - margem)
         y = max(0.0, height - altura - margem)
         grupo = ET.SubElement(svg, _tag("g"), {"id": "carimbo"})
@@ -116,13 +132,15 @@ class ProjectPreviewer:
             "x": _fmt(x), "y": _fmt(y), "width": _fmt(largura), "height": _fmt(altura),
             "fill": "#ffffff", "stroke": "#111827", "stroke-width": "0.8",
         })
+        for deslocamento in (8.5, 17.0):
+            ET.SubElement(grupo, _tag("line"), {
+                "x1": _fmt(x), "y1": _fmt(y + deslocamento),
+                "x2": _fmt(x + largura), "y2": _fmt(y + deslocamento),
+                "stroke": "#111827", "stroke-width": "0.4",
+            })
         ET.SubElement(grupo, _tag("line"), {
-            "x1": _fmt(x), "y1": _fmt(y + 18), "x2": _fmt(x + largura), "y2": _fmt(y + 18),
-            "stroke": "#111827", "stroke-width": "0.5",
-        })
-        ET.SubElement(grupo, _tag("line"), {
-            "x1": _fmt(x + 120), "y1": _fmt(y + 18), "x2": _fmt(x + 120), "y2": _fmt(y + altura),
-            "stroke": "#111827", "stroke-width": "0.5",
+            "x1": _fmt(x + 62), "y1": _fmt(y), "x2": _fmt(x + 62), "y2": _fmt(y + altura),
+            "stroke": "#111827", "stroke-width": "0.4",
         })
         projeto = getattr(self.project, 'title', '') or getattr(self.project, 'titulo', '') or ''
         numero = diagram.get('order') or str(index + 1)
@@ -130,19 +148,18 @@ class ProjectPreviewer:
         if data in ('null', 'None'):
             data = ''
         props = getattr(self.project, 'properties', {}) or {}
-        empresa = props.get('uhry-empresa', '')
-        cliente = props.get('uhry-cliente', '')
-        responsavel = props.get('uhry-responsavel', '')
-        escala = props.get('uhry-escala', '1:1') or '1:1'
+        empresa = props.get('uhry-empresa', '') or 'FreeEletroTech'
+        cliente = props.get('uhry-cliente', '') or sheet.title or f'Folha {index + 1}'
+        responsavel = props.get('uhry-responsavel', '') or ''
+        escala = props.get('uhry-escala', '') or '1:1'
         linhas = (
-            (x + 3, y + 6, 7.0, empresa or projeto or 'FreeEletroTech'),
-            (x + 123, y + 6, 6.0, cliente or sheet.title or f'Folha {index + 1}'),
-            (x + 3, y + 14, 4.8, f'PROJETO: {projeto or "-"}'),
-            (x + 123, y + 14, 4.8, f'Folha {numero}'),
-            (x + 3, y + 22, 4.8, f'Desenho: {sheet.title or "-"}'),
-            (x + 123, y + 22, 4.8, f'Resp.: {responsavel or "-"}'),
-            (x + 3, y + 30, 4.5, f'Data: {data or "-"} · Escala: {escala}'),
-            (x + 123, y + 30, 4.5, 'FreeEletroTech'),
+            (x + 2.5, y + 6.2, 5.2, empresa[:28]),
+            (x + 64.5, y + 6.2, 5.2, cliente[:28]),
+            (x + 2.5, y + 14.7, 4.2, f'{projeto or "-"}'[:34]),
+            (x + 64.5, y + 14.7, 4.2, f'Folha {numero}'),
+            (x + 2.5, y + 23.2, 4.0, f'{sheet.title or "-"}'[:34]),
+            (x + 64.5, y + 23.2, 4.0,
+             f'{data or "-"} · {escala}' + (f' · {responsavel[:14]}' if responsavel else '')),
         )
         for tx, ty, tamanho, texto in linhas:
             elemento = ET.SubElement(grupo, _tag("text"), {

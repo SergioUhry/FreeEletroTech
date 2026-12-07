@@ -1,3 +1,13 @@
+## 1.0.1 — 07/12/2026
+
+- **Carimbo duplicado**: em folhas que já trazem a prancha desenhada (os projetos do
+  QElectroTech usam o símbolo `pagegarde`), a bancada desenhava o próprio carimbo por cima.
+  Agora o carimbo da bancada é omitido quando a folha já tem um (`pagegarde`, `titleblock`,
+  `carimbo` ou `cadre`).
+- **Carimbo compacto**: de 200 × 40 mm para **120 × 26 mm**, duas colunas e três linhas,
+  no canto inferior direito.
+- **Manifesto**: incluída a tag `<subdirectory>`, sem a qual o FreeCAD ignore o addon.
+
 ## 1.0.0 — 07/12/2026 — FreeEletroTech (primeira versão pública)
 
 - Bancada renomeada de **Uhry Elétrica** para **FreeEletroTech**:
