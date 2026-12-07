@@ -1,3 +1,14 @@
+## 1.0.0 — 07/12/2026 — FreeEletroTech (primeira versão pública)
+
+- Bancada renomeada de **Uhry Elétrica** para **FreeEletroTech**:
+  pasta `Mod/FreeEletroTech`, pacote Python `freeeletrotech`, classe
+  `FreeEletroTechWorkbench`, comandos `FreeEletroTech_*` e ícone próprio.
+- Publicada em **https://github.com/SergioUhry/FreeEletroTech** (GPL-2.0-or-later),
+  com README, LICENSE, `package.xml` (metadados do Addon Manager) e `.gitignore`.
+- Compatibilidade preservada: arquivos `.qet` antigos continuam abrindo (as propriedades do
+  carimbo e o fundo de folha mantêm as chaves `uhry-*` / `uhry_background`).
+- 168 testes unitários e teste gráfico do painel **APROVADO** após a renomeação.
+
 ## 0.37.1 — 07/12/2026 — Projeção correta da vista do TechDraw
 
 Correções que fazem a planta sair legível (antes vinham só faixas soltas):
