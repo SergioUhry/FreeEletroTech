@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .editor import EditableProject, EditError
 from .dxf import exportar_dxf
+from . import __version__ as _VERSAO
 from .export import (ExportError, exportar_cabos, exportar_lista,
                      exportar_materiais, exportar_pdf, exportar_relatorio,
                      interpretar_folhas)
@@ -803,7 +804,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
                 corpo.addWidget(self.view, 1)
             outer.addLayout(corpo, 1)
 
-            self.status = QtWidgets.QLabel('FreeEletroTech v1.0.0 · editor experimental · originais protegidos')
+            self.status = QtWidgets.QLabel(f'FreeEletroTech v{_VERSAO} · originais protegidos')
             self.status.setWordWrap(True)
             if not self._view_externo:
                 outer.addWidget(self.status)
@@ -815,7 +816,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
                 pass
 
         def _update_document_title(self):
-            title = 'FreeEletroTech v1.0.0 — Editor QET'
+            title = f'FreeEletroTech v{_VERSAO} — Editor QET'
             if self.path is not None:
                 title = f'{self.path.name} — FreeEletroTech'
                 if self.page_box.currentIndex() >= 0:
@@ -3330,7 +3331,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
         window = _PageWindow(mdi)
         window.setWidget(area_desenho)
         window.setObjectName('FreeEletroTech_QETDocument')
-        window.setWindowTitle('FreeEletroTech v1.0.0 — Editor QET')
+        window.setWindowTitle(f'FreeEletroTech v{_VERSAO} — Editor QET')
         window.setAttribute(_enum(QtCore, 'WidgetAttribute', 'WA_DeleteOnClose'), False)
         mdi.addSubWindow(window)
 

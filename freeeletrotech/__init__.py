@@ -1,8 +1,11 @@
-"""Independent, dependency-free reader for QElectroTech element definitions.
+"""FreeEletroTech — bancada de desenho elétrico para o FreeCAD.
 
-This package is an early technical component of FreeEletroTech. It does not
-embed QElectroTech artwork, source code or symbol-library assets.
+Lê e grava projetos no formato do QElectroTech (``.qet``) e símbolos ``.elmt``.
+Não incorpora arte, código-fonte nem a biblioteca de símbolos do QElectroTech:
+usa a instalação local do programa.
 """
+
+__version__ = "1.0.0"
 
 from .qet import (
     Element,
