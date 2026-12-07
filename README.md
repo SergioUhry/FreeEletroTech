@@ -14,7 +14,9 @@ podem ser abertos aqui.
 
 ![Painel da bancada](docs/painel.png)
 
-*Painel: biblioteca, variante do símbolo, ferramentas de desenho, edição e verificação.*
+*Painel: biblioteca, variante do símbolo, ferramentas de desenho, edição e verificação.
+O painel é redimensionável e pode ser ancorado à esquerda, à direita ou embaixo;
+as barras de botões quebram linha quando ele fica estreito.*
 
 ![Planta com o elétrico por cima](docs/planta.png)
 
