@@ -4,7 +4,7 @@
   <description>Bancada de desenho elétrico compatível com QElectroTech: símbolos, condutores, cabos, referências cruzadas, planta como fundo, verificação e exportação (PDF, DXF, TechDraw, HTML, CSV, .qet).</description>
   <version>1.0.0</version>
   <date>2026-12-07</date>
-  <maintainer email="SergioUhry@users.noreply.github.com">Sérgio Uhry</maintainer>
+  <maintainer email="sergioauhry@gmail.com">Sergio Uhry</maintainer>
   <license file="LICENSE">GPL-2.0-or-later</license>
   <url type="repository" branch="main">https://github.com/SergioUhry/FreeEletroTech</url>
   <url type="readme">https://github.com/SergioUhry/FreeEletroTech/blob/main/README.md</url>
