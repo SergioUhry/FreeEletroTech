@@ -1,18 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>FreeEletroTech</name>
-  <description>Bancada de desenho elétrico compatível com QElectroTech: símbolos, condutores, cabos, referências cruzadas, planta como fundo, verificação e exportação (PDF, DXF, TechDraw, HTML, CSV, .qet).</description>
+  <description>Bancada de desenho elétrico para o FreeCAD, com leitura e gravação no formato do QElectroTech (.qet e .elmt): símbolos, condutores, cabos, referências cruzadas, planta como fundo, verificação e exportação para PDF, DXF, TechDraw, HTML e CSV.</description>
   <version>1.0.0</version>
   <date>2026-12-07</date>
   <maintainer email="sergioauhry@gmail.com">Sergio Uhry</maintainer>
   <license file="LICENSE">GPL-2.0-or-later</license>
-  <url type="repository" branch="main">https://github.com/SergioUhry/FreeEletroTech</url>
-  <url type="readme">https://github.com/SergioUhry/FreeEletroTech/blob/main/README.md</url>
+  <url type="repository" branch="master">https://github.com/SergioUhry/FreeEletroTech</url>
+  <url type="readme">https://github.com/SergioUhry/FreeEletroTech/blob/master/README.md</url>
+  <url type="bugtracker">https://github.com/SergioUhry/FreeEletroTech/issues</url>
+  <icon>Resources/icons/freeeletrotech.svg</icon>
+  <depend>python3</depend>
   <content>
     <workbench>
-      <classname>FreeEletroTechWorkbench</classname>
       <name>FreeEletroTech</name>
+      <classname>FreeEletroTechWorkbench</classname>
+      <subdirectory>./</subdirectory>
+      <icon>Resources/icons/freeeletrotech.svg</icon>
+      <tag>electrical</tag>
+      <tag>schematic</tag>
+      <tag>qelectrotech</tag>
     </workbench>
   </content>
-  <depend>python3</depend>
 </package>
