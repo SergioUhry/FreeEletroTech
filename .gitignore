@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.bak
+*.tmp
+.pytest_cache/
+tests_gui/evidencias/*.png
+!tests_gui/evidencias/.gitkeep
+*.FCStd1
+*.qet.bak
