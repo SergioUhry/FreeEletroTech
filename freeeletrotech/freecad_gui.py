@@ -368,7 +368,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             _raiz.setContentsMargins(0, 0, 0, 0)
             _raiz.setSpacing(0)
             _raiz.addWidget(_rolagem)
-            self.setMinimumWidth(240)
+            self.setMinimumWidth(280)
 
             controls = _Flow()
             self.novo_button = QtWidgets.QPushButton('Novo projeto')
@@ -380,6 +380,9 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             self.open_button.clicked.connect(self.choose_file)
             controls.addWidget(self.open_button)
             self.page_box = QtWidgets.QComboBox()
+            self.page_box.setSizeAdjustPolicy(
+                QtWidgets.QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            self.page_box.setMinimumContentsLength(12)
             self.page_box.setEnabled(False)
             self.page_box.setMinimumWidth(180)
             self.page_box.currentIndexChanged.connect(self.select_sheet)
@@ -391,6 +394,9 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
 
             edit_controls = _Flow()
             self.component_box = QtWidgets.QComboBox()
+            self.component_box.setSizeAdjustPolicy(
+                QtWidgets.QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            self.component_box.setMinimumContentsLength(10)
             self.component_box.setMinimumWidth(130)
             self.component_box.setEnabled(False)
             self.component_box.currentIndexChanged.connect(self.select_component)
@@ -426,6 +432,9 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             caixa_biblioteca = QtWidgets.QGroupBox('Biblioteca QElectroTech', self)
             vb = QtWidgets.QVBoxLayout(caixa_biblioteca)
             self.combo_categoria = QtWidgets.QComboBox()
+            self.combo_categoria.setSizeAdjustPolicy(
+                QtWidgets.QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            self.combo_categoria.setMinimumContentsLength(12)
             self.combo_categoria.addItem('Todas as categorias', '')
             self.combo_categoria.currentIndexChanged.connect(self.filtrar_categoria)
             vb.addWidget(self.combo_categoria)
@@ -440,6 +449,9 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             self.lista_biblioteca.setMinimumWidth(150)
             vb.addWidget(self.lista_biblioteca, 1)
             self.combo_variante = QtWidgets.QComboBox()
+            self.combo_variante.setSizeAdjustPolicy(
+                QtWidgets.QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon)
+            self.combo_variante.setMinimumContentsLength(10)
             self.combo_variante.setToolTip('Variante do símbolo (cor do sinaleiro, contato NA/NF…)')
             self.combo_variante.setEnabled(False)
             self.combo_variante.currentIndexChanged.connect(self.trocar_variante)
@@ -451,7 +463,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             self.botao_favorito.clicked.connect(self.alternar_favorito)
             linha_fav.addWidget(self.botao_favorito)
             vb.addLayout(linha_fav)
-            linha_bib_botoes = QtWidgets.QHBoxLayout()
+            linha_bib_botoes = _Flow()
             self.botao_novo_simbolo = QtWidgets.QPushButton('Novo símbolo…')
             self.botao_novo_simbolo.setToolTip('Cria um símbolo .elmt na sua coleção')
             self.botao_novo_simbolo.clicked.connect(
@@ -474,7 +486,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             linha_proj = QtWidgets.QVBoxLayout(grupo_projeto)
             self.rotulo_folhas = QtWidgets.QLabel('Folhas do projeto:')
             linha_proj.addWidget(self.rotulo_folhas)
-            linha_folhas = QtWidgets.QHBoxLayout()
+            linha_folhas = _Flow()
             self.botao_nova_folha = QtWidgets.QPushButton('Nova folha')
             self.botao_nova_folha.clicked.connect(self.nova_folha)
             linha_folhas.addWidget(self.botao_nova_folha)
@@ -632,7 +644,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             vb.addWidget(self.rotulo_verificacao)
 
             grupo_fundo = QtWidgets.QGroupBox('Fundo de folha')
-            linha_fundo = QtWidgets.QHBoxLayout(grupo_fundo)
+            linha_fundo = _Flow(grupo_fundo)
             self.botao_fundo = QtWidgets.QPushButton('Importar DXF…')
             self.botao_fundo.setToolTip('Usa um DXF (planta/leiaute) como referência da folha')
             self.botao_fundo.clicked.connect(self.importar_fundo_dxf)
@@ -692,7 +704,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             coluna_fios.addWidget(self.tabela_fios)
             vb.addWidget(grupo_fios)
             grupo_export = QtWidgets.QGroupBox('Exportar')
-            linha_export = QtWidgets.QHBoxLayout(grupo_export)
+            linha_export = _Flow(grupo_export)
             self.botao_pdf = QtWidgets.QPushButton('PDF…')
             self.botao_pdf.setToolTip('Exporta as folhas em PDF (escolhe intervalo e escala)')
             self.botao_pdf.clicked.connect(self.exportar_pdf_escolhendo)
@@ -3370,7 +3382,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
         dock = QtWidgets.QDockWidget('FreeEletroTech', main)
         dock.setObjectName('FreeEletroTech_Configuracoes')
         dock.setWidget(panel)
-        dock.setMinimumWidth(260)
+        dock.setMinimumWidth(300)
         dock.setSizePolicy(QtWidgets.QSizePolicy.Preferred, QtWidgets.QSizePolicy.Expanding)
         recursos = getattr(QtWidgets.QDockWidget, 'DockWidgetFeature', QtWidgets.QDockWidget)
         dock.setFeatures(recursos.DockWidgetMovable | recursos.DockWidgetFloatable

@@ -1,3 +1,11 @@
+## 1.0.3 — 07/12/2026
+
+- Todas as barras de botões do painel passaram a usar layout de fluxo (que quebra linha):
+  topo, desenho, edição, folhas, carimbo, exportar e fundo de folha.
+- Largura mínima de conteúdo reduzida de 758 para 312 px — o painel encolhe até ~300 px sem
+  cortar botões; abaixo disso aparece rolagem horizontal, em vez de sumir conteúdo.
+- Combos (categoria, variante, folha, componente) deixaram de empurrar a largura do painel.
+
 ## 1.0.2 — 07/12/2026
 
 - **Painel adaptável**: o conteúdo do dock fica numa área de rolagem, então nada é cortado
