@@ -10,6 +10,8 @@ from pathlib import Path
 from .editor import EditableProject, EditError
 from .dxf import exportar_dxf
 from . import __version__ as _VERSAO
+
+_Flow = None   # carregado no __init__ do painel (Qt indisponível no import)
 from .export import (ExportError, exportar_cabos, exportar_lista,
                      exportar_materiais, exportar_pdf, exportar_relatorio,
                      interpretar_folhas)
@@ -344,11 +346,31 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             self._previa_fio = None
             self._marcadores = []
             self._scene = scene if scene is not None else QtWidgets.QGraphicsScene(self)
-            outer = QtWidgets.QVBoxLayout(self)
-            outer.setContentsMargins(8, 8, 8, 8)
-            outer.setSpacing(6)
 
-            controls = QtWidgets.QHBoxLayout()
+            # O painel vive num dock que o usuário redimensiona (ou ancora embaixo).
+            # O conteúdo fica numa área de rolagem para nada ser cortado quando o
+            # dock estreita; a folha é retangular e o desenho precisa da largura.
+            from .flowlayout import FlowLayout as _FlowLayout
+            global _Flow
+            _Flow = _FlowLayout
+
+            self._conteudo = QtWidgets.QWidget()
+            outer = QtWidgets.QVBoxLayout(self._conteudo)
+            outer.setContentsMargins(6, 6, 6, 6)
+            outer.setSpacing(5)
+            _rolagem = QtWidgets.QScrollArea(self)
+            _rolagem.setWidgetResizable(True)
+            _rolagem.setFrameShape(QtWidgets.QFrame.NoFrame)
+            _rolagem.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
+            _rolagem.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarAsNeeded)
+            _rolagem.setWidget(self._conteudo)
+            _raiz = QtWidgets.QVBoxLayout(self)
+            _raiz.setContentsMargins(0, 0, 0, 0)
+            _raiz.setSpacing(0)
+            _raiz.addWidget(_rolagem)
+            self.setMinimumWidth(240)
+
+            controls = _Flow()
             self.novo_button = QtWidgets.QPushButton('Novo projeto')
             self.novo_button.setToolTip('Cria um projeto QET novo, com uma folha em branco')
             self.novo_button.clicked.connect(self.novo_projeto)
@@ -361,18 +383,18 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             self.page_box.setEnabled(False)
             self.page_box.setMinimumWidth(180)
             self.page_box.currentIndexChanged.connect(self.select_sheet)
-            controls.addWidget(self.page_box, 1)
+            controls.addWidget(self.page_box)
             self.fit_button = QtWidgets.QPushButton('Enquadrar')
             self.fit_button.clicked.connect(lambda: self.view.fit_page())
             controls.addWidget(self.fit_button)
             outer.addLayout(controls)
 
-            edit_controls = QtWidgets.QHBoxLayout()
+            edit_controls = _Flow()
             self.component_box = QtWidgets.QComboBox()
             self.component_box.setMinimumWidth(130)
             self.component_box.setEnabled(False)
             self.component_box.currentIndexChanged.connect(self.select_component)
-            edit_controls.addWidget(self.component_box, 1)
+            edit_controls.addWidget(self.component_box)
             self.text_button = QtWidgets.QPushButton('Editar texto')
             self.text_button.clicked.connect(self.edit_text)
             edit_controls.addWidget(self.text_button)
@@ -415,7 +437,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             self.lista_biblioteca = _ListaSimbolos()
             self.lista_biblioteca.setDragEnabled(True)
             self.lista_biblioteca.setDragDropMode(QtWidgets.QAbstractItemView.DragOnly)
-            self.lista_biblioteca.setMinimumWidth(240)
+            self.lista_biblioteca.setMinimumWidth(150)
             vb.addWidget(self.lista_biblioteca, 1)
             self.combo_variante = QtWidgets.QComboBox()
             self.combo_variante.setToolTip('Variante do símbolo (cor do sinaleiro, contato NA/NF…)')
@@ -444,7 +466,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             vb.addWidget(self.rotulo_contagem)
             self.previa_simbolo = QtWidgets.QLabel('Selecione um símbolo')
             self.previa_simbolo.setAlignment(QtCore.Qt.AlignCenter)
-            self.previa_simbolo.setMinimumHeight(110)
+            self.previa_simbolo.setMinimumHeight(70)
             self.previa_simbolo.setStyleSheet('background:#ffffff;border:1px solid #cbd5e1')
             vb.addWidget(self.previa_simbolo)
             self.lista_biblioteca.currentItemChanged.connect(self.mostrar_previa)
@@ -502,7 +524,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
 
             grupo_desenho = QtWidgets.QGroupBox('Desenho')
             coluna_desenho = QtWidgets.QVBoxLayout(grupo_desenho)
-            linha_bib = QtWidgets.QHBoxLayout()
+            linha_bib = _Flow()
             self.botao_inserir = QtWidgets.QPushButton('Inserir símbolo')
             self.botao_inserir.clicked.connect(self.preparar_insercao)
             linha_bib.addWidget(self.botao_inserir)
@@ -513,7 +535,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             linha_bib.addWidget(self.botao_fio)
             self.botao_fio.setToolTip('Liga dois terminais: clique na origem e no destino (Esc encerra)')
             coluna_desenho.addLayout(linha_bib)
-            linha_snap = QtWidgets.QHBoxLayout()
+            linha_snap = _Flow()
             linha_snap.addWidget(QtWidgets.QLabel('Grade:'))
             self.combo_grade = QtWidgets.QComboBox()
             for texto, valor in (('1 mm', 1.0), ('2,5 mm', 2.5), ('5 mm', 5.0),
@@ -529,13 +551,11 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             coluna_desenho.addLayout(linha_snap)
             vb.addWidget(grupo_desenho)
             grupo_edicao = QtWidgets.QGroupBox('Edição')
-            linha_ed = QtWidgets.QGridLayout(grupo_edicao)
+            linha_ed = _Flow(grupo_edicao)      # o layout pertence ao grupo
             linha_ed.setSpacing(4)
-            self._coluna_edicao = 0
+
             def _na_grade(botao):
-                linha_ed.addWidget(botao, self._coluna_edicao // 3,
-                                   self._coluna_edicao % 3)
-                self._coluna_edicao += 1
+                linha_ed.addWidget(botao)
 
             self.botao_excluir = QtWidgets.QPushButton('Excluir')
             self.botao_excluir.clicked.connect(self.excluir_selecionado)
@@ -603,6 +623,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             linha_ver.addWidget(self.botao_verificar_folha)
             vb.addWidget(grupo_verificacao)
             self.lista_problemas = QtWidgets.QListWidget()
+            self.lista_problemas.setMinimumWidth(140)
             self.lista_problemas.setMaximumHeight(130)
             self.lista_problemas.itemDoubleClicked.connect(self.ir_para_problema)
             vb.addWidget(self.lista_problemas)
@@ -645,10 +666,11 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             self.tabela_componentes.setHorizontalHeaderLabels(
                 ['Folha', 'Identificação', 'Símbolo', 'Referências'])
             self.tabela_componentes.horizontalHeader().setStretchLastSection(True)
+            self.tabela_componentes.setMinimumWidth(140)
             self.tabela_componentes.setSelectionBehavior(
                 QtWidgets.QAbstractItemView.SelectRows)
             self.tabela_componentes.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
-            self.tabela_componentes.setMaximumHeight(140)
+            self.tabela_componentes.setMaximumHeight(120)
             self.tabela_componentes.cellDoubleClicked.connect(self.ir_para_componente)
             coluna_comp.addWidget(self.tabela_componentes)
             vb.addWidget(grupo_comp)
@@ -662,9 +684,10 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             self.tabela_fios.setHorizontalHeaderLabels(
                 ['Folha', 'Nº', 'Cabo', 'Seção', 'De → Para'])
             self.tabela_fios.horizontalHeader().setStretchLastSection(True)
+            self.tabela_fios.setMinimumWidth(140)
             self.tabela_fios.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
             self.tabela_fios.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
-            self.tabela_fios.setMaximumHeight(150)
+            self.tabela_fios.setMaximumHeight(130)
             self.tabela_fios.cellDoubleClicked.connect(self.ir_para_condutor)
             coluna_fios.addWidget(self.tabela_fios)
             vb.addWidget(grupo_fios)
@@ -749,6 +772,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             grade.addWidget(self.botao_aplicar, 3, 2, 1, 2)
             self.lista_textos = QtWidgets.QListWidget()
             self.lista_textos.setMaximumHeight(70)
+            self.lista_textos.setMinimumWidth(120)
             self.lista_textos.itemDoubleClicked.connect(lambda _i: self.editar_texto_escolhido())
             self.lista_textos.currentRowChanged.connect(self._mostrar_fonte_do_texto)
             self.campo_fonte = QtWidgets.QDoubleSpinBox()
@@ -765,6 +789,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
             self.tabela_atributos.setHorizontalHeaderLabels(['Atributo', 'Valor'])
             self.tabela_atributos.horizontalHeader().setStretchLastSection(True)
             self.tabela_atributos.setMaximumHeight(90)
+            self.tabela_atributos.setMinimumWidth(140)
             self.tabela_atributos.itemChanged.connect(self.atributo_alterado)
             grade.addWidget(QtWidgets.QLabel('Atributos:'), 5, 0)
             grade.addWidget(self.tabela_atributos, 5, 1, 1, 3)
@@ -3345,10 +3370,20 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
         dock = QtWidgets.QDockWidget('FreeEletroTech', main)
         dock.setObjectName('FreeEletroTech_Configuracoes')
         dock.setWidget(panel)
-        dock.setMinimumWidth(360)
+        dock.setMinimumWidth(260)
+        dock.setSizePolicy(QtWidgets.QSizePolicy.Preferred, QtWidgets.QSizePolicy.Expanding)
         recursos = getattr(QtWidgets.QDockWidget, 'DockWidgetFeature', QtWidgets.QDockWidget)
-        dock.setFeatures(recursos.DockWidgetMovable | recursos.DockWidgetFloatable)
+        dock.setFeatures(recursos.DockWidgetMovable | recursos.DockWidgetFloatable
+                         | recursos.DockWidgetClosable)
+        _areas = (getattr(QtCore.Qt, 'LeftDockWidgetArea', 0x1)
+                  | getattr(QtCore.Qt, 'RightDockWidgetArea', 0x2)
+                  | getattr(QtCore.Qt, 'BottomDockWidgetArea', 0x8))
+        dock.setAllowedAreas(_areas)
         main.addDockWidget(QtCore.Qt.LeftDockWidgetArea, dock)
+        try:
+            dock.setMinimumHeight(180)
+        except Exception:
+            pass
         # Junta com a janela de Tarefas, como aba vizinha.
         for existente in main.findChildren(QtWidgets.QDockWidget):
             titulo = (existente.windowTitle() or '').lower()

@@ -1,3 +1,12 @@
+## 1.0.2 — 07/12/2026
+
+- **Painel adaptável**: o conteúdo do dock fica numa área de rolagem, então nada é cortado
+  quando ele é estreitado; as barras de botões passam a **quebrar linha** (layout de fluxo) em
+  vez de sair da tela.
+- Largura mínima do dock reduzida de 360 para 260 px e permissão para ancorar à **esquerda,
+  à direita ou embaixo** — útil com a folha em paisagem, que precisa de largura.
+- Larguras mínimas das listas e tabelas reduzidas para o painel poder encolher.
+
 ## 1.0.1 — 07/12/2026
 
 - **Carimbo duplicado**: em folhas que já trazem a prancha desenhada (os projetos do
