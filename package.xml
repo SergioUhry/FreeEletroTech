@@ -6,8 +6,8 @@
   <date>2026-12-07</date>
   <maintainer email="sergio@example.com">Sérgio</maintainer>
   <license file="LICENSE">GPL-2.0-or-later</license>
-  <url type="repository" branch="main">https://github.com/USUARIO/FreeEletroTech</url>
-  <url type="readme">https://github.com/USUARIO/FreeEletroTech/blob/main/README.md</url>
+  <url type="repository" branch="main">https://github.com/SergioUhry/FreeEletroTech</url>
+  <url type="readme">https://github.com/SergioUhry/FreeEletroTech/blob/main/README.md</url>
   <content>
     <workbench>
       <classname>FreeEletroTechWorkbench</classname>

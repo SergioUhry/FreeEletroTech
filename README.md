@@ -23,7 +23,7 @@ com o elétrico por cima, unifilar, comando e força, lista de material e cabos.
 ## Instalação
 
 ```bash
-git clone https://github.com/<usuario>/FreeEletroTech.git \
+git clone https://github.com/SergioUhry/FreeEletroTech.git \
   ~/.local/share/FreeCAD/Mod/FreeEletroTech
 ```
 
