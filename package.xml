@@ -2,14 +2,15 @@
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>FreeEletroTech</name>
   <description>Bancada de desenho elétrico para o FreeCAD, com leitura e gravação no formato do QElectroTech (.qet e .elmt): símbolos, condutores, cabos, referências cruzadas, planta como fundo, verificação e exportação para PDF, DXF, TechDraw, HTML e CSV.</description>
-  <version>1.0.3</version>
-  <date>2026-12-07</date>
+  <version>1.1.0</version>
+  <date>2026-12-08</date>
   <maintainer email="sergioauhry@gmail.com">Sergio Uhry</maintainer>
   <license file="LICENSE">GPL-2.0-or-later</license>
   <url type="repository" branch="master">https://github.com/SergioUhry/FreeEletroTech</url>
   <url type="readme">https://github.com/SergioUhry/FreeEletroTech/blob/master/README.md</url>
   <url type="bugtracker">https://github.com/SergioUhry/FreeEletroTech/issues</url>
   <icon>Resources/icons/freeeletrotech.svg</icon>
+  <freecadmin>1.0.0</freecadmin>
   <depend>python3</depend>
   <content>
     <workbench>

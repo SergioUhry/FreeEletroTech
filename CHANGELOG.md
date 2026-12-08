@@ -1,3 +1,16 @@
+## 1.1.0 — 08/12/2026
+
+- **Compatível com o FreeCAD 26.3** (última estável): suíte completa e teste de interface
+  executados nessa versão, além da 1.1.3.
+- **Biblioteca do QElectroTech encontrada automaticamente**: a bancada procura em
+  `/usr/share`, `/usr/local/share`, `/run/host/usr/share` (FreeCAD em Flatpak),
+  `/app/share` (QElectroTech em Flatpak), snap e, por último, a coleção do usuário.
+  Também aceita a variável `FREELETROTECH_BIBLIOTECA`.
+- **Teste de interface** passou a localizar o projeto de exemplo do QElectroTech em qualquer
+  instalação (`QET_EXEMPLOS` ou a pasta `examples` ao lado da biblioteca), em vez de exigir
+  `/usr/share/qelectrotech/examples`.
+- `package.xml` declara `<freecadmin>1.0.0</freecadmin>`.
+
 ## 1.0.3 — 07/12/2026
 
 - Todas as barras de botões do painel passaram a usar layout de fluxo (que quebra linha):

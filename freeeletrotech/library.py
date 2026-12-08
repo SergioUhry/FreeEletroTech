@@ -14,7 +14,35 @@ import xml.etree.ElementTree as ET
 from .qet import ElementFormatError, load_element
 from .svg import render_preview
 
-BIBLIOTECA_PADRAO = Path('/usr/share/qelectrotech/elements')
+# Onde a biblioteca do QElectroTech pode estar, na ordem em que é procurada.
+# A lista cobre instalação por pacote, Flatpak (host em /run/host), AppImage e
+# uma pasta escolhida pelo usuário na variável FREELETROTECH_BIBLIOTECA.
+def bibliotecas_possiveis() -> list[Path]:
+    import os
+    candidatos = []
+    escolhida = os.environ.get('FREELETROTECH_BIBLIOTECA', '').strip()
+    if escolhida:
+        candidatos.append(Path(escolhida).expanduser())
+    # a biblioteca do sistema primeiro; a coleção do usuário é o último recurso
+    candidatos.extend([
+        Path('/usr/share/qelectrotech/elements'),
+        Path('/usr/local/share/qelectrotech/elements'),
+        Path('/run/host/usr/share/qelectrotech/elements'),   # FreeCAD em Flatpak
+        Path('/app/share/qelectrotech/elements'),            # QET em Flatpak
+        Path('/snap/qelectrotech/current/usr/share/qelectrotech/elements'),
+        Path.home() / '.local' / 'share' / 'qelectrotech' / 'elements',
+    ])
+    return candidatos
+
+
+def biblioteca_encontrada() -> Path | None:
+    for caminho in bibliotecas_possiveis():
+        if caminho.is_dir() and any(caminho.glob('*')):
+            return caminho
+    return None
+
+
+BIBLIOTECA_PADRAO = biblioteca_encontrada() or Path('/usr/share/qelectrotech/elements')
 
 # Termos em português → equivalentes usados na biblioteca (fr/en)
 SINONIMOS = {

@@ -69,9 +69,13 @@ cabos, e o próprio `.qet`.
 
 ## Requisitos
 
-- FreeCAD 1.0 ou superior, com PySide6
+- FreeCAD 1.0 ou superior, com PySide6 — testado na **1.1.3** e na **26.3** (última estável)
 - QElectroTech instalado (a bancada usa a biblioteca de símbolos dele)
 - Nenhuma biblioteca Python adicional
+
+A biblioteca é procurada em `/usr/share`, `/usr/local/share`, `/run/host/usr/share`
+(FreeCAD em Flatpak), `/app/share` (QElectroTech em Flatpak), snap e, por último, na coleção
+do usuário. Para usar outro caminho, defina `FREELETROTECH_BIBLIOTECA`.
 
 ## Instalação
 

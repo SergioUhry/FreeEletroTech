@@ -5,7 +5,7 @@ Não incorpora arte, código-fonte nem a biblioteca de símbolos do QElectroTech
 usa a instalação local do programa.
 """
 
-__version__ = "1.0.3"
+__version__ = "1.1.0"
 
 from .qet import (
     Element,

@@ -24,7 +24,34 @@ def log(*partes):
 
 MOD = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MOD))
-REFERENCIA = Path('/usr/share/qelectrotech/examples/industrial.qet')
+
+
+def _exemplo(nome: str = 'industrial.qet') -> Path | None:
+    """Acha um projeto de exemplo do QElectroTech em qualquer instalação.
+
+    Cobre pacote do sistema, Flatpak (host em /run/host) e uma pasta indicada
+    por QET_EXEMPLOS.
+    """
+    import os
+    raizes = []
+    if os.environ.get('QET_EXEMPLOS'):
+        raizes.append(Path(os.environ['QET_EXEMPLOS']))
+    try:
+        from freeeletrotech.library import bibliotecas_possiveis
+        raizes.extend(raiz.parent / 'examples' for raiz in bibliotecas_possiveis())
+    except Exception:
+        pass
+    raizes.extend([Path('/usr/share/qelectrotech/examples'),
+                   Path('/run/host/usr/share/qelectrotech/examples'),
+                   Path('/app/share/qelectrotech/examples')])
+    for raiz in raizes:
+        candidato = raiz / nome
+        if candidato.is_file():
+            return candidato
+    return None
+
+
+REFERENCIA = _exemplo()
 
 from PySide6 import QtCore, QtGui, QtWidgets, QtTest  # noqa: E402
 
@@ -91,7 +118,7 @@ def _capturar(painel, nome):
 
 def main() -> int:
     log('[1] inicio')
-    if not REFERENCIA.is_file():
+    if REFERENCIA is None or not REFERENCIA.is_file():
         log('IGNORADO: industrial.qet nao encontrado')
         return 0
     _instalar_falsos()
