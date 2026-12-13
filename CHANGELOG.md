@@ -1,3 +1,9 @@
+## 1.1.1 — 13/12/2026
+
+- Corrige erro ao fechar a janela do editor: o evento de fechamento supunha que o
+  widget interno era o painel e procurava `editor` nele, gerando `AttributeError`.
+  Agora a referência do painel é guardada no contêiner e verificada com segurança.
+
 ## 1.1.0 — 08/12/2026
 
 - **Compatível com o FreeCAD 26.3** (última estável): suíte completa e teste de interface

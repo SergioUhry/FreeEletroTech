@@ -304,8 +304,11 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
         """Document-like MDI window; protect unsaved QET edits on closing."""
 
         def closeEvent(self, event):
-            panel = self.widget()
-            if panel is not None and panel.editor is not None and panel.editor.dirty:
+            # O widget interno da janela é o contêiner da vista, não o painel:
+            # busca o painel pela referência guardada, sem supor atributos.
+            painel = getattr(self.widget(), 'painel_qet', None)
+            editor = getattr(painel, 'editor', None)
+            if editor is not None and getattr(editor, 'dirty', False):
                 answer = QtWidgets.QMessageBox.question(
                     self, 'FreeEletroTech — alterações não salvas',
                     'Há alterações não salvas no esquema. Fechar sem salvar?',
@@ -3359,6 +3362,7 @@ def show_viewer(*, ask_for_file: bool = True) -> None:
         globals()['_active_panel'] = panel
 
         area_desenho = QtWidgets.QWidget()
+        area_desenho.painel_qet = panel
         layout_desenho = QtWidgets.QVBoxLayout(area_desenho)
         layout_desenho.setContentsMargins(0, 0, 0, 0)
         layout_desenho.setSpacing(2)
